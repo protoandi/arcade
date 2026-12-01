@@ -10,7 +10,9 @@ export function findTarget(moles, ch) {
 
 // Buchstabe an das Getippte hängen. ok = alles bisher richtig. Arcade: falscher Buchstabe → mole null (taucht ab)
 export function addChar(mole, ch, mode) {
-  throw new Error('TODO k47');
+  const ok = mole.word.startsWith(mole.typed + ch);
+  if (!ok && mode === 'arcade') return { mole: null, ok: false };
+  return { mole: { ...mole, typed: mole.typed + ch }, ok };
 }
 
 // Punkte für ein fertiges Wort: Länge × Level, ab Serie 5 doppelt, ab 10 dreifach …
