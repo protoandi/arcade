@@ -13,7 +13,7 @@ export function movePaddle(paddle, dir, dt) {
 
 // Ball um seine Geschwindigkeit für dt Sekunden bewegen
 export function moveBall(ball, dt) {
-  throw new Error('TODO k19');
+  return { ...ball, x: ball.x + ball.vx * dt, y: ball.y + ball.vy * dt };
 }
 
 // Abprall an linker, rechter und oberer Wand (unten fällt der Ball hinaus)
