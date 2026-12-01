@@ -25,5 +25,6 @@ export function spawnMole(moles, rand, p) {
 
 // Restzeit aller Maulwürfe um dt verringern; abgelaufene tauchen ab (ihre Löcher in expired)
 export function tickMoles(moles, dt) {
-  throw new Error('TODO k45');
+  const next = moles.map((m) => ({ ...m, left: m.left - dt }));
+  return { moles: next.filter((m) => m.left > 0), expired: next.filter((m) => m.left <= 0).map((m) => m.hole) };
 }
