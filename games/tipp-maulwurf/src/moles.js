@@ -10,7 +10,7 @@ export function holePos(hole) {
 
 // Löcher 0–8 ohne Maulwurf
 export function freeHoles(moles) {
-  throw new Error('TODO k43');
+  return [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((h) => !moles.some((m) => m.hole === h));
 }
 
 // Neuer Maulwurf in einem zufälligen freien Loch, solange weniger als p.maxMoles oben sind
