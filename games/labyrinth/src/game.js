@@ -45,7 +45,20 @@ export function hunterEvery(level, scared) {
 
 // Neuer Zustand nach dt Sekunden
 export function step(state, dt, rand) {
-  throw new Error('TODO k79');
+  if (state.over || state.won) return state;
+  let s = { ...state, time: state.time + dt, pTimer: state.pTimer + dt, hTimer: state.hTimer + dt, scared: Math.max(0, state.scared - dt) };
+  if (s.pTimer >= PLAYER_EVERY) {
+    s = { ...s, pTimer: s.pTimer - PLAYER_EVERY, player: playerStep(s.maze, s.player) };
+    s = collide(eat(s));
+  }
+  const every = hunterEvery(s.level, s.scared > 0);
+  if (!s.over && s.hTimer >= every) {
+    s = { ...s, hTimer: s.hTimer - every,
+          hunters: s.hunters.map((h) => (s.time >= h.release ? hunterStep(s.maze, h, s.player, s.scared > 0, rand) : h)) };
+    s = collide(s);
+  }
+  if (s.dots.length === 0 && s.pills.length === 0) s = { ...s, won: true };
+  return s;
 }
 
 // Gewünschte Richtung merken (wird beim nächsten freien Abzweig genommen)
