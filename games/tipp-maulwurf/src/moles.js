@@ -5,7 +5,7 @@ import { timeFor } from './level.js';
 
 // Linke obere Ecke von Loch 0–8 (3 × 3, zeilenweise)
 export function holePos(hole) {
-  throw new Error('TODO k42');
+  return { x: FIELD_X + (hole % 3) * (HOLE_W + GAP_X), y: FIELD_Y + Math.floor(hole / 3) * (HOLE_H + GAP_Y) };
 }
 
 // Löcher 0–8 ohne Maulwurf
