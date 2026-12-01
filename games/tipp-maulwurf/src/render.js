@@ -7,7 +7,18 @@ export const STUFEN = ['ANFÄNGER', 'LEICHT', 'MITTEL', 'SCHWER', 'PROFI'];
 
 // Wort mittig um x: richtig Getipptes grün, falsch Getipptes rot (nur Übung), Rest weiß
 export function drawWord(ctx, mole, x, y) {
-  throw new Error('TODO k57');
+  let n = 0;
+  while (n < mole.typed.length && mole.typed[n] === mole.word[n]) n++;
+  const parts = [[mole.typed.slice(0, n), '#39ff14'], [mole.typed.slice(n), '#ff2e63'], [mole.word.slice(mole.typed.length), '#ffffff']];
+  ctx.font = 'bold 24px monospace';
+  ctx.textAlign = 'left';
+  let cx = x - ctx.measureText(mole.word).width / 2;
+  for (const [text, color] of parts) {
+    if (!text) continue;
+    ctx.fillStyle = color;
+    ctx.fillText(text, cx, y);
+    cx += ctx.measureText(text).width;
+  }
 }
 
 // Hintergrund, 9 Löcher; Maulwurf (gewählter orange), Zeitbalken und Wort
