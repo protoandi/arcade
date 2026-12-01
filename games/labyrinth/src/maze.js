@@ -38,7 +38,7 @@ export function parseMap(lines) {
 
 // true für Wand oder außerhalb der Karte
 export function isWall(maze, x, y) {
-  throw new Error('TODO k66');
+  return x < 0 || y < 0 || x >= maze.w || y >= maze.h || maze.walls[y][x];
 }
 
 // Freie Nachbarfelder in der Reihenfolge oben, links, unten, rechts
