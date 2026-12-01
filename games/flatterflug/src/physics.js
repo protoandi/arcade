@@ -24,7 +24,8 @@ export function movePipes(pipes, dt) {
 
 // true, wenn der Vogel die Röhre oben oder unten berührt
 export function hitsPipe(bird, pipe) {
-  throw new Error('TODO k07');
+  const inX = BIRD_X + BIRD_SIZE > pipe.x && BIRD_X < pipe.x + PIPE_W;
+  return inX && (bird.y < pipe.gapY || bird.y + BIRD_SIZE > pipe.gapY + GAP);
 }
 
 // true, wenn der Vogel oben hinausfliegt oder den Boden berührt
