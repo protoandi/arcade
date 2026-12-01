@@ -15,7 +15,12 @@ export function freeHoles(moles) {
 
 // Neuer Maulwurf in einem zufälligen freien Loch, solange weniger als p.maxMoles oben sind
 export function spawnMole(moles, rand, p) {
-  throw new Error('TODO k44');
+  if (moles.length >= p.maxMoles) return moles;
+  const free = freeHoles(moles);
+  const hole = free[Math.floor(rand() * free.length)];
+  const word = pickWord(rand, p.minLen, p.maxLen, moles.map((m) => m.word));
+  const t = timeFor(word, p);
+  return [...moles, { hole, word, typed: '', time: t, left: t }];
 }
 
 // Restzeit aller Maulwürfe um dt verringern; abgelaufene tauchen ab (ihre Löcher in expired)
