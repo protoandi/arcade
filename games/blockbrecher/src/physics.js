@@ -18,7 +18,11 @@ export function moveBall(ball, dt) {
 
 // Abprall an linker, rechter und oberer Wand (unten fällt der Ball hinaus)
 export function bounceWalls(ball) {
-  throw new Error('TODO k20');
+  let b = { ...ball };
+  if (b.x < 0) b = { ...b, x: 0, vx: Math.abs(b.vx) };
+  if (b.x + b.size > W) b = { ...b, x: W - b.size, vx: -Math.abs(b.vx) };
+  if (b.y < 0) b = { ...b, y: 0, vy: Math.abs(b.vy) };
+  return b;
 }
 
 // true, wenn Ball (x, y, size) und Rechteck (x, y, w, h) sich überlappen
