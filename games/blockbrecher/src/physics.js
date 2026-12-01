@@ -3,7 +3,7 @@ import { W, H, PADDLE_SPEED, BALL_SPEED } from './config.js';
 
 // Begrenzt v auf den Bereich [min, max]
 export function clamp(v, min, max) {
-  throw new Error('TODO k17');
+  return Math.min(max, Math.max(min, v));
 }
 
 // Schläger um dir (-1, 0, 1) für dt Sekunden waagerecht bewegen, bleibt im Feld
