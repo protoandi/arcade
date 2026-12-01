@@ -37,7 +37,7 @@ export function launch(ball) {
 
 // Ball liegt mittig auf dem Schläger (vor dem Abschuss)
 export function followPaddle(ball, paddle) {
-  throw new Error('TODO k23');
+  return { ...ball, x: paddle.x + paddle.w / 2 - ball.size / 2, y: paddle.y - ball.size, vx: 0, vy: 0 };
 }
 
 // Abprall vom Schläger: Winkel nach Trefferpunkt (Rand = 60°), Tempo bleibt
