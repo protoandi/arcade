@@ -27,7 +27,7 @@ export function bounceWalls(ball) {
 
 // true, wenn Ball (x, y, size) und Rechteck (x, y, w, h) sich überlappen
 export function overlap(ball, r) {
-  throw new Error('TODO k21');
+  return ball.x < r.x + r.w && ball.x + ball.size > r.x && ball.y < r.y + r.h && ball.y + ball.size > r.y;
 }
 
 // Abschuss schräg nach rechts oben
