@@ -20,5 +20,11 @@ export function bricksLeft(bricks) {
 
 // Erster getroffener Stein fällt; Ball prallt an der Seite mit der kleineren Überlappung ab
 export function hitBrick(ball, bricks) {
-  throw new Error('TODO k28');
+  const i = bricks.findIndex((b) => b.alive && overlap(ball, b));
+  if (i < 0) return { ball, bricks, points: 0 };
+  const b = bricks[i];
+  const ox = Math.min(ball.x + ball.size, b.x + b.w) - Math.max(ball.x, b.x);
+  const oy = Math.min(ball.y + ball.size, b.y + b.h) - Math.max(ball.y, b.y);
+  const nb = ox < oy ? { ...ball, vx: -ball.vx } : { ...ball, vy: -ball.vy };
+  return { ball: nb, bricks: bricks.map((x, j) => (j === i ? { ...x, alive: false } : x)), points: (ROWS - b.row) * 10 };
 }
