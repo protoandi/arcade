@@ -15,7 +15,7 @@ export function createBricks() {
 
 // Anzahl der Steine, die noch stehen
 export function bricksLeft(bricks) {
-  throw new Error('TODO k27');
+  return bricks.filter((b) => b.alive).length;
 }
 
 // Erster getroffener Stein fällt; Ball prallt an der Seite mit der kleineren Überlappung ab
