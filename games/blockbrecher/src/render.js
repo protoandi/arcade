@@ -19,7 +19,19 @@ export function drawScene(ctx, state) {
 
 // Punkte links, Leben rechts, Hinweise in der Mitte
 export function drawHud(ctx, state) {
-  throw new Error('TODO k34');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 20px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('PUNKTE ' + state.score, 12, 34);
+  ctx.textAlign = 'right';
+  ctx.fillText('LEBEN ' + state.lives, W - 12, 34);
+  ctx.textAlign = 'center';
+  if (state.over) {
+    ctx.fillText(state.won ? 'GEWONNEN!' : 'GAME OVER', W / 2, H / 2 + 40);
+    ctx.fillText('LEERTASTE = NEU', W / 2, H / 2 + 70);
+  } else if (state.stuck) {
+    ctx.fillText('LEERTASTE = START', W / 2, H / 2 + 40);
+  }
 }
 
 export function render(ctx, state) {
