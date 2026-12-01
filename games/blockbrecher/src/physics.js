@@ -50,5 +50,5 @@ export function bounceOffPaddle(ball, paddle) {
 
 // true, wenn der Ball unten aus dem Feld gefallen ist
 export function lostBall(ball) {
-  throw new Error('TODO k25');
+  return ball.y > H;
 }
