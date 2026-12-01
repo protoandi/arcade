@@ -3,7 +3,17 @@ import { W, H, GROUND, BIRD_X, BIRD_SIZE, PIPE_W, GAP } from './config.js';
 
 // Hintergrund, Röhren, Boden, Vogel
 export function drawScene(ctx, state) {
-  throw new Error('TODO k12');
+  ctx.fillStyle = '#05001a';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#39ff14';
+  for (const p of state.pipes) {
+    ctx.fillRect(p.x, 0, PIPE_W, p.gapY);
+    ctx.fillRect(p.x, p.gapY + GAP, PIPE_W, GROUND - p.gapY - GAP);
+  }
+  ctx.fillStyle = '#ff00e6';
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+  ctx.fillStyle = '#ffe600';
+  ctx.fillRect(BIRD_X, state.bird.y, BIRD_SIZE, BIRD_SIZE);
 }
 
 // Punkte, Starthinweis, Spielende mit Rekord; render ruft beide Teile auf
