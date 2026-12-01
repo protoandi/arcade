@@ -35,5 +35,10 @@ export function hitsBounds(bird) {
 
 // Röhren, die der Vogel hinter sich hat, als passiert markieren und zählen
 export function countPassed(pipes) {
-  throw new Error('TODO k09');
+  let gained = 0;
+  const out = pipes.map((p) => {
+    if (!p.passed && p.x + PIPE_W < BIRD_X) { gained++; return { ...p, passed: true }; }
+    return p;
+  });
+  return { pipes: out, gained };
 }
