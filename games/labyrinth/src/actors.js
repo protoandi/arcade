@@ -10,7 +10,9 @@ export function keyToDir(key) {
 
 // Spielerschritt: gewünschte Richtung next übernehmen, sobald dort frei ist, dann ein Feld weiter
 export function playerStep(maze, player) {
-  throw new Error('TODO k72');
+  const turn = player.next !== null && !isWall(maze, player.x + DIRS[player.next][0], player.y + DIRS[player.next][1]);
+  const dir = turn ? player.next : player.dir;
+  return { ...tryMove(maze, player, dir), dir, next: turn ? null : player.next };
 }
 
 // Jägerschritt: verängstigt fliehen; sonst mit Wahrscheinlichkeit wander zufällig, sonst kürzester Weg zum Spieler
