@@ -40,7 +40,7 @@ export function collide(state) {
 
 // Sekunden je Jägerschritt: jedes Level 10 % schneller (höchstens 0,1 s), verängstigt halb so schnell
 export function hunterEvery(level, scared) {
-  throw new Error('TODO k78');
+  return Math.max(0.1, HUNTER_EVERY * 0.9 ** (level - 1)) * (scared ? 2 : 1);
 }
 
 // Neuer Zustand nach dt Sekunden
