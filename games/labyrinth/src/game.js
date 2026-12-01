@@ -27,7 +27,15 @@ export function eat(state) {
 
 // Jäger auf dem Spielerfeld: verängstigt → zurück nach Hause, +200 je Jäger; sonst Leben weg und Neustart der Figuren
 export function collide(state) {
-  throw new Error('TODO k77');
+  const p = state.player;
+  const hit = (h) => h.x === p.x && h.y === p.y;
+  const n = state.hunters.filter(hit).length;
+  if (n === 0) return state;
+  if (state.scared > 0) {
+    return { ...state, score: state.score + 200 * n, hunters: state.hunters.map((h) => (hit(h) ? { ...h, x: h.home.x, y: h.home.y } : h)) };
+  }
+  const lives = state.lives - 1;
+  return { ...resetActors(state), lives, over: lives <= 0 };
 }
 
 // Sekunden je Jägerschritt: jedes Level 10 % schneller (höchstens 0,1 s), verängstigt halb so schnell
