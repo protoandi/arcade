@@ -10,5 +10,5 @@ export function levelParams(stufe, level) {
 
 // Sekunden, die ein Maulwurf mit diesem Wort oben bleibt
 export function timeFor(word, p) {
-  throw new Error('TODO k41');
+  return REACTION + word.length * p.secPerChar;
 }
