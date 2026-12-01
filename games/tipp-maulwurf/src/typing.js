@@ -29,7 +29,12 @@ export function missMole(state, hole) {
 
 // Wort im Loch hole fertig: Maulwurf weg, Punkte, Serie +1, alle 10 Wörter ein Level höher
 export function completeWord(state, hole) {
-  throw new Error('TODO k50');
+  const mole = state.moles.find((m) => m.hole === hole);
+  const p = levelParams(state.stufe, state.level);
+  const correct = state.correct + 1;
+  return { ...state, moles: state.moles.filter((m) => m.hole !== hole), target: -1, correct,
+           score: state.score + scoreFor(mole.word, p.lvl, state.streak), streak: state.streak + 1,
+           level: 1 + Math.floor(correct / WORDS_PER_LEVEL) };
 }
 
 // Eine Taste ch verarbeiten (ganzer Ablauf)
