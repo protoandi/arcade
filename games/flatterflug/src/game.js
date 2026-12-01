@@ -17,5 +17,6 @@ export function step(state, dt, rand) {
 
 // Taste/Klick: nach Spielende neu, sonst starten und flattern
 export function press(state) {
-  throw new Error('TODO k11');
+  if (state.over) return createState();
+  return { ...state, started: true, bird: flap(state.bird) };
 }
