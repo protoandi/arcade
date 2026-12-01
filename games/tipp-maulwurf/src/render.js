@@ -43,7 +43,13 @@ export function drawField(ctx, state) {
 
 // Kopfzeile: Level, Punkte, Leben (Arcade) bzw. ÜBUNG, Serie
 export function drawHud(ctx, state) {
-  throw new Error('TODO k59');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 20px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('LEVEL ' + state.level, 20, 40);
+  ctx.fillText('PUNKTE ' + state.score, 200, 40);
+  ctx.fillText(state.mode === 'arcade' ? '♥'.repeat(state.lives) : 'ÜBUNG', 450, 40);
+  ctx.fillText('SERIE ' + state.streak, 640, 40);
 }
 
 // Startmenü mit Stufe und Modus
