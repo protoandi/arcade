@@ -30,7 +30,7 @@ export function hitsPipe(bird, pipe) {
 
 // true, wenn der Vogel oben hinausfliegt oder den Boden berührt
 export function hitsBounds(bird) {
-  throw new Error('TODO k08');
+  return bird.y < 0 || bird.y + BIRD_SIZE > GROUND;
 }
 
 // Röhren, die der Vogel hinter sich hat, als passiert markieren und zählen
