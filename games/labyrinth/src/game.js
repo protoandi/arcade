@@ -50,7 +50,7 @@ export function step(state, dt, rand) {
 
 // Gewünschte Richtung merken (wird beim nächsten freien Abzweig genommen)
 export function setDir(state, dir) {
-  throw new Error('TODO k80');
+  return { ...state, player: { ...state.player, next: dir } };
 }
 
 // Leertaste: nach Spielende neu, nach geschafftem Level das nächste (Punkte und Leben bleiben)
