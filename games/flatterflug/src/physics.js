@@ -14,7 +14,7 @@ export function flap(bird) {
 
 // Neue Röhre am rechten Rand, Lücke zufällig zwischen MARGIN und GROUND - GAP - MARGIN
 export function spawnPipe(rand) {
-  throw new Error('TODO k05');
+  return { x: W, gapY: MARGIN + rand() * (GROUND - GAP - 2 * MARGIN), passed: false };
 }
 
 // Röhren nach links schieben, Röhren außerhalb des Bilds entfernen
