@@ -17,5 +17,11 @@ export function playerStep(maze, player) {
 
 // Jägerschritt: verängstigt fliehen; sonst mit Wahrscheinlichkeit wander zufällig, sonst kürzester Weg zum Spieler
 export function hunterStep(maze, hunter, player, scared, rand) {
-  throw new Error('TODO k73');
+  let pos;
+  if (scared) pos = fleeStep(maze, hunter, player);
+  else if (rand() < hunter.wander) {
+    const ns = neighbors(maze, hunter);
+    pos = ns.length ? ns[Math.floor(rand() * ns.length)] : hunter;
+  } else pos = bfsNextStep(maze, hunter, player);
+  return { ...hunter, x: pos.x, y: pos.y };
 }
