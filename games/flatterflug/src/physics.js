@@ -9,7 +9,7 @@ export function applyGravity(bird, dt) {
 
 // Flügelschlag: Geschwindigkeit nach oben setzen
 export function flap(bird) {
-  throw new Error('TODO k04');
+  return { ...bird, vy: FLAP };
 }
 
 // Neue Röhre am rechten Rand, Lücke zufällig zwischen MARGIN und GROUND - GAP - MARGIN
