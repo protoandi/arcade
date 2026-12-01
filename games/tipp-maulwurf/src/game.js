@@ -24,5 +24,9 @@ export function stats(state) {
 
 // Menü: 1–5 oder ↑/↓ wählt die Stufe, ←/→ wechselt den Modus
 export function menuKey(menu, key) {
-  throw new Error('TODO k56');
+  if ('12345'.includes(key) && key.length === 1) return { ...menu, stufe: Number(key) };
+  if (key === 'ArrowUp') return { ...menu, stufe: Math.min(5, menu.stufe + 1) };
+  if (key === 'ArrowDown') return { ...menu, stufe: Math.max(1, menu.stufe - 1) };
+  if (key === 'ArrowLeft' || key === 'ArrowRight') return { ...menu, mode: menu.mode === 'arcade' ? 'uebung' : 'arcade' };
+  return menu;
 }
