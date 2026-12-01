@@ -4,7 +4,8 @@ import { levelParams } from './level.js';
 
 // Loch des ersten Maulwurfs, dessen Wort mit ch beginnt, sonst -1
 export function findTarget(moles, ch) {
-  throw new Error('TODO k46');
+  const m = moles.find((x) => x.word[0] === ch);
+  return m ? m.hole : -1;
 }
 
 // Buchstabe an das Getippte hängen. ok = alles bisher richtig. Arcade: falscher Buchstabe → mole null (taucht ab)
