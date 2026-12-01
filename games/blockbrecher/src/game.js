@@ -5,7 +5,9 @@ import { hitBrick, bricksLeft } from './bricks.js';
 
 // Leertaste: nach Spielende neu, liegt der Ball, wird er abgeschossen
 export function press(state) {
-  throw new Error('TODO k31');
+  if (state.over) return createState();
+  if (state.stuck) return { ...state, stuck: false, ball: launch(state.ball) };
+  return state;
 }
 
 // Neuer Zustand nach dt Sekunden mit Schlägerrichtung dir
