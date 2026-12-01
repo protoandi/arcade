@@ -43,7 +43,9 @@ export function isWall(maze, x, y) {
 
 // Freie Nachbarfelder in der Reihenfolge oben, links, unten, rechts
 export function neighbors(maze, pos) {
-  throw new Error('TODO k67');
+  return Object.keys(DIRS)
+    .map((d) => ({ x: pos.x + DIRS[d][0], y: pos.y + DIRS[d][1], dir: d }))
+    .filter((p) => !isWall(maze, p.x, p.y));
 }
 
 // Ein Feld in Richtung dir; Wand oder keine Richtung → stehen bleiben
