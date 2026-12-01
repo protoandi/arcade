@@ -27,7 +27,17 @@ export function drawActors(ctx, state) {
 
 // Kopfzeile und Meldungen (Spielende, Level geschafft)
 export function drawHud(ctx, state) {
-  throw new Error('TODO k84');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 18px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('PUNKTE ' + state.score, 12, 28);
+  ctx.textAlign = 'center';
+  ctx.fillText('LEVEL ' + state.level, W / 2, 28);
+  ctx.textAlign = 'right';
+  ctx.fillText('LEBEN ' + state.lives, W - 12, 28);
+  ctx.textAlign = 'center';
+  if (state.over) { ctx.fillText('GAME OVER', W / 2, H / 2); ctx.fillText('LEERTASTE = NEU', W / 2, H / 2 + 28); }
+  if (state.won) { ctx.fillText('LEVEL GESCHAFFT!', W / 2, H / 2); ctx.fillText('LEERTASTE = WEITER', W / 2, H / 2 + 28); }
 }
 
 export function render(ctx, state) {
