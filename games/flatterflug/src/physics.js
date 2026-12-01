@@ -3,7 +3,8 @@ import { W, GROUND, GRAVITY, FLAP, BIRD_X, BIRD_SIZE, PIPE_W, GAP, PIPE_SPEED, M
 
 // Schwerkraft für dt Sekunden: erst Geschwindigkeit, dann Höhe
 export function applyGravity(bird, dt) {
-  throw new Error('TODO k03');
+  const vy = bird.vy + GRAVITY * dt;
+  return { ...bird, vy, y: bird.y + vy * dt };
 }
 
 // Flügelschlag: Geschwindigkeit nach oben setzen
