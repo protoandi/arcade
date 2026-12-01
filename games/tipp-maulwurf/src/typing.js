@@ -17,7 +17,7 @@ export function addChar(mole, ch, mode) {
 
 // Punkte für ein fertiges Wort: Länge × Level, ab Serie 5 doppelt, ab 10 dreifach …
 export function scoreFor(word, lvl, streak) {
-  throw new Error('TODO k48');
+  return word.length * lvl * (1 + Math.floor(streak / 5));
 }
 
 // Maulwurf im Loch hole taucht ab: Arcade kostet ein Leben, Serie endet
