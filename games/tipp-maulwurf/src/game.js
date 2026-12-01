@@ -6,7 +6,8 @@ import { missMole } from './typing.js';
 
 // Neues Spiel mit Startstufe (1–5) und Modus 'arcade' oder 'uebung'
 export function createState(stufe, mode) {
-  throw new Error('TODO k53');
+  return { stufe, mode, level: 1, moles: [], target: -1, correct: 0, errors: 0, chars: 0, score: 0, streak: 0,
+           lives: LIVES, time: 0, spawnIn: 0.5, over: false };
 }
 
 // Neuer Zustand nach dt Sekunden: Zeit läuft, abgelaufene Maulwürfe tauchen ab, neue tauchen auf
