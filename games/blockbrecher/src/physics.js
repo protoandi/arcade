@@ -8,7 +8,7 @@ export function clamp(v, min, max) {
 
 // Schläger um dir (-1, 0, 1) für dt Sekunden waagerecht bewegen, bleibt im Feld
 export function movePaddle(paddle, dir, dt) {
-  throw new Error('TODO k18');
+  return { ...paddle, x: clamp(paddle.x + dir * PADDLE_SPEED * dt, 0, W - paddle.w) };
 }
 
 // Ball um seine Geschwindigkeit für dt Sekunden bewegen
