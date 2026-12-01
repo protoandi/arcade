@@ -22,7 +22,9 @@ export function scoreFor(word, lvl, streak) {
 
 // Maulwurf im Loch hole taucht ab: Arcade kostet ein Leben, Serie endet
 export function missMole(state, hole) {
-  throw new Error('TODO k49');
+  const lives = state.mode === 'arcade' ? state.lives - 1 : state.lives;
+  return { ...state, moles: state.moles.filter((m) => m.hole !== hole), target: state.target === hole ? -1 : state.target,
+           lives, streak: 0, over: lives <= 0 };
 }
 
 // Wort im Loch hole fertig: Maulwurf weg, Punkte, Serie +1, alle 10 Wörter ein Level höher
