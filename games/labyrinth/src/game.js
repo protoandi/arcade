@@ -5,7 +5,10 @@ import { playerStep, hunterStep } from './actors.js';
 
 // Neues Level: volle Karte, Spieler und 3 Jäger am Start (Jäger i startet nach i·3 s, irrt mit 0 / 0,3 / 0,6)
 export function createState(level = 1, score = 0, lives = LIVES) {
-  throw new Error('TODO k74');
+  const maze = parseMap(MAP);
+  return { maze, dots: maze.dots, pills: maze.pills, player: { ...maze.start, dir: null, next: null },
+           hunters: maze.homes.map((h, i) => ({ x: h.x, y: h.y, home: h, wander: [0, 0.3, 0.6][i], release: i * 3 })),
+           score, lives, level, scared: 0, time: 0, pTimer: 0, hTimer: 0, won: false, over: false };
 }
 
 // Spieler und Jäger zurück auf ihre Startplätze, Schritt-Uhren auf 0
