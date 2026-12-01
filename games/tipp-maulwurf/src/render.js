@@ -70,7 +70,18 @@ export function drawMenu(ctx, menu) {
 
 // Spielende: Ergebnis und Statistik über dem Feld
 export function drawOver(ctx, state) {
-  throw new Error('TODO k61');
+  const st = stats(state);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(100, 180, W - 200, 240);
+  ctx.fillStyle = '#ffe600';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 40px monospace';
+  ctx.fillText('GAME OVER', W / 2, 240);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 20px monospace';
+  ctx.fillText('PUNKTE ' + state.score + ' · LEVEL ' + state.level, W / 2, 300);
+  ctx.fillText('TREFFSICHER ' + st.accuracy + ' % · ' + st.wpm + ' WPM', W / 2, 340);
+  ctx.fillText('ENTER = MENÜ', W / 2, 390);
 }
 
 // Ganze Ansicht: Menü oder Spiel (plus Spielende)
