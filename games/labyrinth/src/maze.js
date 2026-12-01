@@ -57,7 +57,20 @@ export function tryMove(maze, pos, dir) {
 
 // Breitensuche: erstes Feld auf dem kürzesten Weg von from nach to (sonst from)
 export function bfsNextStep(maze, from, to) {
-  throw new Error('TODO k69');
+  const key = (p) => p.x + ',' + p.y;
+  const prev = new Map([[key(from), null]]);
+  const queue = [from];
+  while (queue.length) {
+    const c = queue.shift();
+    if (key(c) === key(to)) break;
+    for (const n of neighbors(maze, c)) {
+      if (!prev.has(key(n))) { prev.set(key(n), c); queue.push(n); }
+    }
+  }
+  if (key(to) === key(from) || !prev.has(key(to))) return { x: from.x, y: from.y };
+  let c = to;
+  while (prev.get(key(c)) !== from) c = prev.get(key(c));
+  return { x: c.x, y: c.y };
 }
 
 // Flucht: Nachbarfeld mit dem größten Abstand (|dx| + |dy|) zur Bedrohung
