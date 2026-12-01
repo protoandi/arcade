@@ -17,7 +17,12 @@ export function drawMaze(ctx, state) {
 
 // Spieler gelb, Jäger in ihrer Farbe, verängstigt cyan
 export function drawActors(ctx, state) {
-  throw new Error('TODO k83');
+  ctx.fillStyle = '#ffe600';
+  ctx.fillRect(state.player.x * TILE + 4, HUD + state.player.y * TILE + 4, TILE - 8, TILE - 8);
+  state.hunters.forEach((h, i) => {
+    ctx.fillStyle = state.scared > 0 ? '#00e5ff' : HUNTER_COLORS[i % HUNTER_COLORS.length];
+    ctx.fillRect(h.x * TILE + 3, HUD + h.y * TILE + 3, TILE - 6, TILE - 6);
+  });
 }
 
 // Kopfzeile und Meldungen (Spielende, Level geschafft)
