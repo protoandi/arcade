@@ -39,7 +39,15 @@ export function completeWord(state, hole) {
 
 // Eine Taste ch verarbeiten (ganzer Ablauf)
 export function typeChar(state, ch) {
-  throw new Error('TODO k51');
+  if (state.over) return state;
+  const hole = state.target >= 0 ? state.target : findTarget(state.moles, ch);
+  if (hole < 0) return { ...state, errors: state.errors + 1, streak: 0 };
+  const r = addChar(state.moles.find((m) => m.hole === hole), ch, state.mode);
+  const s = { ...state, errors: state.errors + (r.ok ? 0 : 1), chars: state.chars + (r.ok ? 1 : 0), streak: r.ok ? state.streak : 0 };
+  if (!r.mole) return missMole(s, hole);
+  const moles = s.moles.map((m) => (m.hole === hole ? r.mole : m));
+  if (r.mole.typed === r.mole.word) return completeWord({ ...s, moles }, hole);
+  return { ...s, moles, target: hole };
 }
 
 // Übung: letzten Buchstaben löschen; ist nichts mehr getippt, ist kein Maulwurf mehr gewählt
