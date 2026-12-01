@@ -54,7 +54,18 @@ export function drawHud(ctx, state) {
 
 // Startmenü mit Stufe und Modus
 export function drawMenu(ctx, menu) {
-  throw new Error('TODO k60');
+  ctx.fillStyle = '#05001a';
+  ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ff00e6';
+  ctx.font = 'bold 48px monospace';
+  ctx.fillText('TIPP-MAULWURF', W / 2, 150);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 24px monospace';
+  ctx.fillText('STUFE ' + menu.stufe + ': ' + STUFEN[menu.stufe - 1], W / 2, 280);
+  ctx.fillText('MODUS: ' + (menu.mode === 'arcade' ? 'ARCADE' : 'ÜBUNG'), W / 2, 330);
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText('1–5 / ↑↓ STUFE · ←→ MODUS · ENTER = START', W / 2, 440);
 }
 
 // Spielende: Ergebnis und Statistik über dem Feld
