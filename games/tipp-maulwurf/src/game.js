@@ -12,7 +12,13 @@ export function createState(stufe, mode) {
 
 // Neuer Zustand nach dt Sekunden: Zeit läuft, abgelaufene Maulwürfe tauchen ab, neue tauchen auf
 export function step(state, dt, rand) {
-  throw new Error('TODO k54');
+  if (state.over) return state;
+  const p = levelParams(state.stufe, state.level);
+  const t = tickMoles(state.moles, dt);
+  let s = { ...state, moles: t.moles, time: state.time + dt, spawnIn: state.spawnIn - dt };
+  for (const h of t.expired) s = missMole(s, h);
+  if (!s.over && s.spawnIn <= 0) s = { ...s, moles: spawnMole(s.moles, rand, p), spawnIn: SPAWN_GAP };
+  return s;
 }
 
 // Treffsicherheit in Prozent und Wörter pro Minute (5 Anschläge = 1 Wort)
