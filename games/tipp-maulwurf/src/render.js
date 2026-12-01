@@ -5,6 +5,8 @@ import { stats } from './game.js';
 
 export const STUFEN = ['ANFÄNGER', 'LEICHT', 'MITTEL', 'SCHWER', 'PROFI'];
 
+// Wort mittig um x: richtig getippter Teil grün, restliches Wort weiß (falsch getippter Teil wird nicht angezeigt)
+// (In drawWord werden typed-Teile farbig und der unveränderte Teil des Originalworts weiß gezeichnet)
 // Wort mittig um x: richtig Getipptes grün, falsch Getipptes rot (nur Übung), Rest weiß
 export function drawWord(ctx, mole, x, y) {
   let n = 0;
@@ -23,7 +25,20 @@ export function drawWord(ctx, mole, x, y) {
 
 // Hintergrund, 9 Löcher; Maulwurf (gewählter orange), Zeitbalken und Wort
 export function drawField(ctx, state) {
-  throw new Error('TODO k58');
+  ctx.fillStyle = '#05001a';
+  ctx.fillRect(0, 0, W, H);
+  for (let h = 0; h < 9; h++) {
+    const { x, y } = holePos(h);
+    ctx.fillStyle = '#2a1050';
+    ctx.fillRect(x, y + HOLE_H - 30, HOLE_W, 30);
+    const m = state.moles.find((k) => k.hole === h);
+    if (!m) continue;
+    ctx.fillStyle = m.hole === state.target ? '#ff9f1c' : '#a0522d';
+    ctx.fillRect(x + 40, y + 30, HOLE_W - 80, HOLE_H - 50);
+    ctx.fillStyle = '#00e5ff';
+    ctx.fillRect(x, y + HOLE_H + 4, (HOLE_W * m.left) / m.time, 6);
+    drawWord(ctx, m, x + HOLE_W / 2, y + 20);
+  }
 }
 
 // Kopfzeile: Level, Punkte, Leben (Arcade) bzw. ÜBUNG, Serie
