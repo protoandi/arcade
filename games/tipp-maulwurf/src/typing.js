@@ -52,5 +52,8 @@ export function typeChar(state, ch) {
 
 // Übung: letzten Buchstaben löschen; ist nichts mehr getippt, ist kein Maulwurf mehr gewählt
 export function backspace(state) {
-  throw new Error('TODO k52');
+  if (state.mode !== 'uebung' || state.target < 0) return state;
+  const moles = state.moles.map((m) => (m.hole === state.target ? { ...m, typed: m.typed.slice(0, -1) } : m));
+  const m = moles.find((x) => x.hole === state.target);
+  return { ...state, moles, target: m.typed === '' ? -1 : state.target };
 }
