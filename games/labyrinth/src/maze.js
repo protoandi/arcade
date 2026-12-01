@@ -23,7 +23,17 @@ export const MAP = [
 
 // Karte in Wände (true/false je Feld), Punkte und Pillen ("x,y"), Start und Jäger-Starts zerlegen
 export function parseMap(lines) {
-  throw new Error('TODO k65');
+  const m = { w: lines[0].length, h: lines.length, walls: [], dots: [], pills: [], start: null, homes: [] };
+  lines.forEach((line, y) => {
+    m.walls.push([...line].map((c) => c === '#'));
+    [...line].forEach((c, x) => {
+      if (c === '.') m.dots.push(x + ',' + y);
+      if (c === 'o') m.pills.push(x + ',' + y);
+      if (c === 'P') m.start = { x, y };
+      if (c === 'J') m.homes.push({ x, y });
+    });
+  });
+  return m;
 }
 
 // true für Wand oder außerhalb der Karte
