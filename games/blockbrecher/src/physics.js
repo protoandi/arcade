@@ -42,7 +42,10 @@ export function followPaddle(ball, paddle) {
 
 // Abprall vom Schläger: Winkel nach Trefferpunkt (Rand = 60°), Tempo bleibt
 export function bounceOffPaddle(ball, paddle) {
-  throw new Error('TODO k24');
+  const off = clamp((ball.x + ball.size / 2 - (paddle.x + paddle.w / 2)) / (paddle.w / 2), -1, 1);
+  const speed = Math.hypot(ball.vx, ball.vy);
+  const a = off * Math.PI / 3;
+  return { ...ball, vx: speed * Math.sin(a), vy: -speed * Math.cos(a), y: paddle.y - ball.size };
 }
 
 // true, wenn der Ball unten aus dem Feld gefallen ist
