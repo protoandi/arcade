@@ -5,7 +5,14 @@ export const HUNTER_COLORS = ['#ff2e63', '#ff9f1c', '#b967ff'];
 
 // Hintergrund, Wände, Punkte (klein) und Kraftpillen (groß)
 export function drawMaze(ctx, state) {
-  throw new Error('TODO k82');
+  ctx.fillStyle = '#05001a';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#1f51ff';
+  state.maze.walls.forEach((row, y) => row.forEach((wall, x) => { if (wall) ctx.fillRect(x * TILE, HUD + y * TILE, TILE, TILE); }));
+  ctx.fillStyle = '#ffffff';
+  for (const d of state.dots) { const [x, y] = d.split(',').map(Number); ctx.fillRect(x * TILE + TILE / 2 - 2, HUD + y * TILE + TILE / 2 - 2, 4, 4); }
+  ctx.fillStyle = '#ff00e6';
+  for (const d of state.pills) { const [x, y] = d.split(',').map(Number); ctx.fillRect(x * TILE + TILE / 2 - 6, HUD + y * TILE + TILE / 2 - 6, 12, 12); }
 }
 
 // Spieler gelb, Jäger in ihrer Farbe, verängstigt cyan
