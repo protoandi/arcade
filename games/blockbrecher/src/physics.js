@@ -32,7 +32,7 @@ export function overlap(ball, r) {
 
 // Abschuss schräg nach rechts oben
 export function launch(ball) {
-  throw new Error('TODO k22');
+  return { ...ball, vx: BALL_SPEED * 0.6, vy: -BALL_SPEED * 0.8 };
 }
 
 // Ball liegt mittig auf dem Schläger (vor dem Abschuss)
