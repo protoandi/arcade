@@ -55,5 +55,7 @@ export function setDir(state, dir) {
 
 // Leertaste: nach Spielende neu, nach geschafftem Level das nächste (Punkte und Leben bleiben)
 export function press(state) {
-  throw new Error('TODO k81');
+  if (state.over) return createState();
+  if (state.won) return createState(state.level + 1, state.score, state.lives);
+  return state;
 }
