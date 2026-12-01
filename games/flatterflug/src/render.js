@@ -18,7 +18,16 @@ export function drawScene(ctx, state) {
 
 // Punkte, Starthinweis, Spielende mit Rekord; render ruft beide Teile auf
 export function drawHud(ctx, state, best) {
-  throw new Error('TODO k13');
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 40px monospace';
+  ctx.fillText(String(state.score), W / 2, 70);
+  ctx.font = 'bold 18px monospace';
+  if (!state.started) ctx.fillText('LEERTASTE = FLATTERN', W / 2, H / 2 - 60);
+  if (state.over) {
+    ctx.fillText('GAME OVER', W / 2, H / 2 - 60);
+    ctx.fillText('REKORD ' + best, W / 2, H / 2 - 30);
+  }
 }
 
 export function render(ctx, state, best) {
