@@ -16,7 +16,7 @@ export const WORDS = (
 
 // Alle Wörter mit min ≤ Länge ≤ max
 export function wordsBetween(min, max) {
-  throw new Error('TODO k38');
+  return WORDS.filter((w) => w.length >= min && w.length <= max);
 }
 
 // Zufälliges Wort der passenden Länge, dessen Anfangsbuchstabe noch kein Wort in taken hat
