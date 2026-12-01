@@ -19,7 +19,7 @@ export function spawnPipe(rand) {
 
 // Röhren nach links schieben, Röhren außerhalb des Bilds entfernen
 export function movePipes(pipes, dt) {
-  throw new Error('TODO k06');
+  return pipes.map((p) => ({ ...p, x: p.x - PIPE_SPEED * dt })).filter((p) => p.x + PIPE_W > 0);
 }
 
 // true, wenn der Vogel die Röhre oben oder unten berührt
