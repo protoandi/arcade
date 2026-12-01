@@ -21,5 +21,7 @@ export function wordsBetween(min, max) {
 
 // Zufälliges Wort der passenden Länge, dessen Anfangsbuchstabe noch kein Wort in taken hat
 export function pickWord(rand, min, max, taken) {
-  throw new Error('TODO k39');
+  const firsts = taken.map((t) => t[0]);
+  const list = wordsBetween(min, max).filter((w) => !firsts.includes(w[0]));
+  return list[Math.floor(rand() * list.length)];
 }
