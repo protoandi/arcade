@@ -13,7 +13,8 @@ export function createState(level = 1, score = 0, lives = LIVES) {
 
 // Spieler und Jäger zurück auf ihre Startplätze, Schritt-Uhren auf 0
 export function resetActors(state) {
-  throw new Error('TODO k75');
+  return { ...state, player: { ...state.maze.start, dir: null, next: null },
+           hunters: state.hunters.map((h) => ({ ...h, x: h.home.x, y: h.home.y })), pTimer: 0, hTimer: 0 };
 }
 
 // Punkt (+10) oder Kraftpille (+50, Jäger verängstigt) auf dem Spielerfeld fressen
