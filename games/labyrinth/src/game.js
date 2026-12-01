@@ -19,7 +19,10 @@ export function resetActors(state) {
 
 // Punkt (+10) oder Kraftpille (+50, Jäger verängstigt) auf dem Spielerfeld fressen
 export function eat(state) {
-  throw new Error('TODO k76');
+  const k = state.player.x + ',' + state.player.y;
+  if (state.dots.includes(k)) return { ...state, dots: state.dots.filter((d) => d !== k), score: state.score + 10 };
+  if (state.pills.includes(k)) return { ...state, pills: state.pills.filter((d) => d !== k), score: state.score + 50, scared: SCARED_TIME };
+  return state;
 }
 
 // Jäger auf dem Spielerfeld: verängstigt → zurück nach Hause, +200 je Jäger; sonst Leben weg und Neustart der Figuren
