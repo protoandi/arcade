@@ -4,7 +4,8 @@ import { isWall, neighbors, tryMove, bfsNextStep, fleeStep } from './maze.js';
 
 // Taste → Richtung ('up', 'down', 'left', 'right') oder null; Pfeile oder WASD
 export function keyToDir(key) {
-  throw new Error('TODO k71');
+  const map = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right' };
+  return map[key] ?? null;
 }
 
 // Spielerschritt: gewünschte Richtung next übernehmen, sobald dort frei ist, dann ein Feld weiter
