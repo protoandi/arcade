@@ -50,7 +50,9 @@ export function neighbors(maze, pos) {
 
 // Ein Feld in Richtung dir; Wand oder keine Richtung → stehen bleiben
 export function tryMove(maze, pos, dir) {
-  throw new Error('TODO k68');
+  if (!dir) return pos;
+  const x = pos.x + DIRS[dir][0], y = pos.y + DIRS[dir][1];
+  return isWall(maze, x, y) ? pos : { ...pos, x, y };
 }
 
 // Breitensuche: erstes Feld auf dem kürzesten Weg von from nach to (sonst from)
