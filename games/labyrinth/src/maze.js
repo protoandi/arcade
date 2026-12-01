@@ -62,5 +62,10 @@ export function bfsNextStep(maze, from, to) {
 
 // Flucht: Nachbarfeld mit dem größten Abstand (|dx| + |dy|) zur Bedrohung
 export function fleeStep(maze, from, threat) {
-  throw new Error('TODO k70');
+  const ns = neighbors(maze, from);
+  if (!ns.length) return { x: from.x, y: from.y };
+  const dist = (p) => Math.abs(p.x - threat.x) + Math.abs(p.y - threat.y);
+  let best = ns[0];
+  for (const n of ns) if (dist(n) > dist(best)) best = n;
+  return { x: best.x, y: best.y };
 }
