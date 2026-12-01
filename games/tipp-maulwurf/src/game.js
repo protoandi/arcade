@@ -17,7 +17,9 @@ export function step(state, dt, rand) {
 
 // Treffsicherheit in Prozent und Wörter pro Minute (5 Anschläge = 1 Wort)
 export function stats(state) {
-  throw new Error('TODO k55');
+  const all = state.chars + state.errors;
+  return { accuracy: all === 0 ? 100 : Math.round((100 * state.chars) / all),
+           wpm: state.time < 1 ? 0 : Math.round(state.chars / 5 / (state.time / 60)) };
 }
 
 // Menü: 1–5 oder ↑/↓ wählt die Stufe, ←/→ wechselt den Modus
