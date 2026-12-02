@@ -1,0 +1,22 @@
+<!-- index.html – Startseite der Arcade-Sammlung: Kacheln zu allen Spielen. Stil aus arcade.css, kein Skript. -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade</title>
+  <link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+  <h1>ARCADE</h1>
+  <p class="blink">SPIEL WÄHLEN</p>
+  <nav class="raster">
+    <a class="spiel" style="--c: var(--cyan)" href="games/pong/index.html"><b>PONG</b><span>Schläger gegen Computer · W/S</span></a>
+    <a class="spiel" style="--c: var(--gelb)" href="games/flatterflug/index.html"><b>FLATTERFLUG</b><span>Durch die Röhren flattern · Leertaste</span></a>
+    <a class="spiel" style="--c: var(--gruen)" href="games/blockbrecher/index.html"><b>BLOCKBRECHER</b><span>Die Mauer abräumen · ← →</span></a>
+    <a class="spiel" style="--c: var(--pink)" href="games/tipp-maulwurf/index.html"><b>TIPP-MAULWURF</b><span>Zehn-Finger-Training: Wort tippen, Maulwurf treffen</span></a>
+    <a class="spiel" style="--c: #ff9f1c" href="games/labyrinth/index.html"><b>LABYRINTH-JAGD</b><span>Punkte fressen, Jägern entkommen · Pfeile</span></a>
+  </nav>
+  <p class="hilfe">Lokal starten: <code>python3 -m http.server</code> im Ordner, dann http://localhost:8000</p>
+</body>
+</html>

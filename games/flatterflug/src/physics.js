@@ -1,0 +1,37 @@
+// physics.js – Vogel und Röhren: Bewegung und Kollision, reine Funktionen. Abhängig: config.js
+import { W, GROUND, GRAVITY, FLAP, BIRD_X, BIRD_SIZE, PIPE_W, GAP, PIPE_SPEED, MARGIN } from './config.js';
+
+// Schwerkraft für dt Sekunden: erst Geschwindigkeit, dann Höhe
+export function applyGravity(bird, dt) {
+  throw new Error('TODO k03');
+}
+
+// Flügelschlag: Geschwindigkeit nach oben setzen
+export function flap(bird) {
+  throw new Error('TODO k04');
+}
+
+// Neue Röhre am rechten Rand, Lücke zufällig zwischen MARGIN und GROUND - GAP - MARGIN
+export function spawnPipe(rand) {
+  throw new Error('TODO k05');
+}
+
+// Röhren nach links schieben, Röhren außerhalb des Bilds entfernen
+export function movePipes(pipes, dt) {
+  throw new Error('TODO k06');
+}
+
+// true, wenn der Vogel die Röhre oben oder unten berührt
+export function hitsPipe(bird, pipe) {
+  throw new Error('TODO k07');
+}
+
+// true, wenn der Vogel oben hinausfliegt oder den Boden berührt
+export function hitsBounds(bird) {
+  throw new Error('TODO k08');
+}
+
+// Röhren, die der Vogel hinter sich hat, als passiert markieren und zählen
+export function countPassed(pipes) {
+  throw new Error('TODO k09');
+}

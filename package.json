@@ -1,0 +1,8 @@
+{
+  "name": "arcade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Arcade-Spielesammlung im Browser – gebaut im Nachtlauf von einem lokalen Modell, Karte für Karte",
+  "scripts": { "test": "node --test" }
+}

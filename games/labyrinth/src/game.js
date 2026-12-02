@@ -1,0 +1,44 @@
+// game.js – Zustand und Regeln von Labyrinth-Jagd: fressen, Zusammenstoß, Tempo, Spielschritt. Abhängig: config.js, maze.js, actors.js
+import { PLAYER_EVERY, HUNTER_EVERY, SCARED_TIME, LIVES } from './config.js';
+import { MAP, parseMap } from './maze.js';
+import { playerStep, hunterStep } from './actors.js';
+
+// Neues Level: volle Karte, Spieler und 3 Jäger am Start (Jäger i startet nach i·3 s, irrt mit 0 / 0,3 / 0,6)
+export function createState(level = 1, score = 0, lives = LIVES) {
+  throw new Error('TODO k74');
+}
+
+// Spieler und Jäger zurück auf ihre Startplätze, Schritt-Uhren auf 0
+export function resetActors(state) {
+  throw new Error('TODO k75');
+}
+
+// Punkt (+10) oder Kraftpille (+50, Jäger verängstigt) auf dem Spielerfeld fressen
+export function eat(state) {
+  throw new Error('TODO k76');
+}
+
+// Jäger auf dem Spielerfeld: verängstigt → zurück nach Hause, +200 je Jäger; sonst Leben weg und Neustart der Figuren
+export function collide(state) {
+  throw new Error('TODO k77');
+}
+
+// Sekunden je Jägerschritt: jedes Level 10 % schneller (höchstens 0,1 s), verängstigt halb so schnell
+export function hunterEvery(level, scared) {
+  throw new Error('TODO k78');
+}
+
+// Neuer Zustand nach dt Sekunden
+export function step(state, dt, rand) {
+  throw new Error('TODO k79');
+}
+
+// Gewünschte Richtung merken (wird beim nächsten freien Abzweig genommen)
+export function setDir(state, dir) {
+  throw new Error('TODO k80');
+}
+
+// Leertaste: nach Spielende neu, nach geschafftem Level das nächste (Punkte und Leben bleiben)
+export function press(state) {
+  throw new Error('TODO k81');
+}

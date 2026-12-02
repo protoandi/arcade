@@ -1,0 +1,47 @@
+// physics.js – Schläger und Ball: Bewegung, Abprall, Kollision; reine Funktionen. Abhängig: config.js
+import { W, H, PADDLE_SPEED, BALL_SPEED } from './config.js';
+
+// Begrenzt v auf den Bereich [min, max]
+export function clamp(v, min, max) {
+  throw new Error('TODO k17');
+}
+
+// Schläger um dir (-1, 0, 1) für dt Sekunden waagerecht bewegen, bleibt im Feld
+export function movePaddle(paddle, dir, dt) {
+  throw new Error('TODO k18');
+}
+
+// Ball um seine Geschwindigkeit für dt Sekunden bewegen
+export function moveBall(ball, dt) {
+  throw new Error('TODO k19');
+}
+
+// Abprall an linker, rechter und oberer Wand (unten fällt der Ball hinaus)
+export function bounceWalls(ball) {
+  throw new Error('TODO k20');
+}
+
+// true, wenn Ball (x, y, size) und Rechteck (x, y, w, h) sich überlappen
+export function overlap(ball, r) {
+  throw new Error('TODO k21');
+}
+
+// Abschuss schräg nach rechts oben
+export function launch(ball) {
+  throw new Error('TODO k22');
+}
+
+// Ball liegt mittig auf dem Schläger (vor dem Abschuss)
+export function followPaddle(ball, paddle) {
+  throw new Error('TODO k23');
+}
+
+// Abprall vom Schläger: Winkel nach Trefferpunkt (Rand = 60°), Tempo bleibt
+export function bounceOffPaddle(ball, paddle) {
+  throw new Error('TODO k24');
+}
+
+// true, wenn der Ball unten aus dem Feld gefallen ist
+export function lostBall(ball) {
+  throw new Error('TODO k25');
+}

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+# lokal: persönliche Pfade, Einstellungen, Geheimnisse
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/HANDOFF.md
+.env
+.env.*

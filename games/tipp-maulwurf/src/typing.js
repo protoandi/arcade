@@ -1,0 +1,38 @@
+// typing.js – Tippen: Ziel finden, Buchstabe prüfen, Treffer, Fehlschlag, Korrektur. Abhängig: config.js, level.js
+import { WORDS_PER_LEVEL } from './config.js';
+import { levelParams } from './level.js';
+
+// Loch des ersten Maulwurfs, dessen Wort mit ch beginnt, sonst -1
+export function findTarget(moles, ch) {
+  throw new Error('TODO k46');
+}
+
+// Buchstabe an das Getippte hängen. ok = alles bisher richtig. Arcade: falscher Buchstabe → mole null (taucht ab)
+export function addChar(mole, ch, mode) {
+  throw new Error('TODO k47');
+}
+
+// Punkte für ein fertiges Wort: Länge × Level, ab Serie 5 doppelt, ab 10 dreifach …
+export function scoreFor(word, lvl, streak) {
+  throw new Error('TODO k48');
+}
+
+// Maulwurf im Loch hole taucht ab: Arcade kostet ein Leben, Serie endet
+export function missMole(state, hole) {
+  throw new Error('TODO k49');
+}
+
+// Wort im Loch hole fertig: Maulwurf weg, Punkte, Serie +1, alle 10 Wörter ein Level höher
+export function completeWord(state, hole) {
+  throw new Error('TODO k50');
+}
+
+// Eine Taste ch verarbeiten (ganzer Ablauf)
+export function typeChar(state, ch) {
+  throw new Error('TODO k51');
+}
+
+// Übung: letzten Buchstaben löschen; ist nichts mehr getippt, ist kein Maulwurf mehr gewählt
+export function backspace(state) {
+  throw new Error('TODO k52');
+}
