@@ -1,23 +1,40 @@
-<!-- index.html – Startseite der Arcade-Sammlung: Kacheln zu allen Spielen. Stil aus arcade.css; ein kleines Skript markiert Spiele ohne index.html als „bald“. -->
+<!-- index.html – Startseite der Arcade-Sammlung: Spielkacheln, Mitmachen-Links. Stil und Tokens aus arcade.css (siehe docs/Designsystem.md).
+     Ein kleines Skript sperrt Kacheln, deren Spielseite noch fehlt (404). Ohne Skript sind alle Kacheln Links. -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kleine Arcade-Spiele im Browser, gemeinsam gebaut von Menschen, Claude und lokalen Modellen. Open Source.">
   <title>Arcade</title>
   <link rel="stylesheet" href="arcade.css">
 </head>
 <body>
-  <h1>ARCADE</h1>
-  <p class="blink">SPIEL WÄHLEN</p>
-  <nav class="raster">
-    <a class="spiel" style="--c: var(--cyan)" href="games/pong/index.html"><b>PONG</b><span>Schläger gegen Computer · W/S</span></a>
-    <a class="spiel" style="--c: var(--gelb)" href="games/flatterflug/index.html"><b>FLATTERFLUG</b><span>Durch die Röhren flattern · Leertaste</span></a>
-    <a class="spiel" style="--c: var(--gruen)" href="games/blockbrecher/index.html"><b>BLOCKBRECHER</b><span>Die Mauer abräumen · ← →</span></a>
-    <a class="spiel" style="--c: var(--pink)" href="games/tipp-maulwurf/index.html"><b>TIPP-MAULWURF</b><span>Zehn-Finger-Training: Wort tippen, Maulwurf treffen</span></a>
-    <a class="spiel" style="--c: #ff9f1c" href="games/labyrinth/index.html"><b>LABYRINTH-JAGD</b><span>Punkte fressen, Jägern entkommen · Pfeile</span></a>
-  </nav>
-  <p class="hilfe">Lokal starten: <code>python3 -m http.server</code> im Ordner, dann http://localhost:8000</p>
+  <header>
+    <h1>ARCADE</h1>
+    <p class="untertitel">Kleine Spiele im Browser. Ohne Anmeldung, ohne Werbung, gebaut von Menschen, Claude und lokalen KI-Modellen.</p>
+  </header>
+  <main>
+    <section class="abschnitt" aria-labelledby="spielen">
+      <h2 id="spielen">SPIEL WÄHLEN</h2>
+      <nav class="raster" aria-label="Spiele">
+        <a class="spiel" style="--c: var(--cyan)" href="games/pong/index.html"><b>PONG</b><span>Schläger gegen Computer · W/S</span></a>
+        <a class="spiel" style="--c: var(--gelb)" href="games/flatterflug/index.html"><b>FLATTERFLUG</b><span>Durch die Röhren flattern · Leertaste</span></a>
+        <a class="spiel" style="--c: var(--gruen)" href="games/blockbrecher/index.html"><b>BLOCKBRECHER</b><span>Die Mauer abräumen · ← →</span></a>
+        <a class="spiel" style="--c: var(--pink)" href="games/tipp-maulwurf/index.html"><b>TIPP-MAULWURF</b><span>Zehn-Finger-Training: Wort tippen, Maulwurf treffen</span></a>
+        <a class="spiel" style="--c: var(--orange)" href="games/labyrinth/index.html"><b>LABYRINTH-JAGD</b><span>Punkte fressen, Jägern entkommen · Pfeile</span></a>
+      </nav>
+    </section>
+    <section class="abschnitt" aria-labelledby="mitbauen">
+      <h2 id="mitbauen">MITBAUEN</h2>
+      <p class="untertitel" style="text-align:left; margin-bottom: var(--abstand)">Jedes Spiel entsteht in kleinen Karten: Claude plant, ein lokales Modell setzt um, Menschen prüfen. Du kannst auf allen drei Seiten mitmachen.</p>
+      <div class="mitmachen">
+        <a class="knopf" href="https://github.com/protoandi/arcade-games/blob/main/CONTRIBUTING.md">So machst du mit</a>
+        <a class="knopf" href="https://github.com/protoandi/arcade-games">Quellcode auf GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer class="fuss">MIT-Lizenz · Lokal starten: <code>python3 -m http.server</code>, dann http://localhost:8000</footer>
   <script type="module">
     // Noch nicht gebaute Spiele sperren: fehlt die Spielseite, wird die Kachel zu „BALD“
     for (const a of document.querySelectorAll('.spiel')) {
@@ -25,6 +42,7 @@
       if (antwort?.status !== 404) continue;
       a.classList.add('bald');
       a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
       a.querySelector('b').insertAdjacentHTML('afterend', '<em>BALD</em>');
     }
   </script>

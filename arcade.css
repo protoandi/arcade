@@ -1,7 +1,13 @@
 /* arcade.css – gemeinsamer Neon-Arcade-Stil für die Startseite und alle Spielseiten. Keine Abhängigkeiten. */
-:root { --bg: #05001a; --pink: #ff00e6; --cyan: #00e5ff; --gelb: #ffe600; --gruen: #39ff14; }
+:root {
+  /* Farben (Kontrast auf --bg geprüft, siehe docs/Designsystem.md) */
+  --bg: #05001a; --pink: #ff00e6; --cyan: #00e5ff; --gelb: #ffe600; --gruen: #39ff14; --orange: #ff9f1c;
+  --text: #fff; --text-leise: #ccc; --text-hinweis: #aaa;
+  /* Abstände und Größen */
+  --abstand: 12px; --abstand-gross: 20px; --treffer: 48px; --breite: min(960px, 92vw);
+}
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: var(--bg); color: #fff; font: bold 16px/1.4 ui-monospace, Menlo, monospace;
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: bold 16px/1.4 ui-monospace, Menlo, monospace;
        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 /* Röhrenbildschirm: feine Zeilen über allem */
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none;
@@ -9,15 +15,32 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none;
 canvas { border: 3px solid var(--cyan); box-shadow: 0 0 24px var(--cyan); image-rendering: pixelated; max-width: 96vw; }
 a { color: var(--cyan); text-decoration: none; }
 .zurueck { position: fixed; top: 12px; left: 16px; }
-.hilfe { color: #aaa; font-size: 13px; margin: 0; }
+.hilfe { color: var(--text-hinweis); font-size: 13px; margin: 0; }
 h1 { font-size: 48px; margin: 0 0 8px; color: var(--pink); text-shadow: 0 0 12px var(--pink), 0 0 32px var(--pink); letter-spacing: 6px; }
 .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: min(960px, 92vw); }
 .spiel { border: 2px solid var(--c, var(--cyan)); padding: 18px; box-shadow: 0 0 14px var(--c, var(--cyan)); transition: transform .1s; }
 .spiel:hover, .spiel:focus { transform: scale(1.04); box-shadow: 0 0 28px var(--c, var(--cyan)); }
 .spiel b { display: block; font-size: 22px; color: var(--c, var(--cyan)); margin-bottom: 6px; }
-.spiel span { color: #ccc; font-weight: normal; font-size: 13px; }
+.spiel span { color: var(--text-leise); font-weight: normal; font-size: 13px; }
 .blink { animation: blink 1.2s steps(2) infinite; color: var(--gelb); }
 @keyframes blink { 50% { opacity: 0; } }
-/* Startseite: gesperrte Kachel für noch nicht gebaute Spiele */
-.spiel.bald { opacity: .45; box-shadow: none; transform: none; cursor: default; }
+/* Startseite */
+header { display: flex; flex-direction: column; align-items: center; }
+.untertitel { color: var(--text-leise); margin: 0; font-weight: normal; text-align: center; max-width: 60ch; }
+.abschnitt { width: var(--breite); margin-top: var(--abstand-gross); }
+.abschnitt h2 { font-size: 14px; letter-spacing: 3px; color: var(--gelb); margin: 0 0 var(--abstand); }
+.spiel { display: block; min-height: var(--treffer); }
+.spiel.bald { opacity: .55; box-shadow: none; transform: none; cursor: default; }
 .spiel em { display: block; color: var(--gelb); font-style: normal; font-size: 12px; margin-bottom: 4px; }
+.mitmachen { display: flex; flex-wrap: wrap; gap: var(--abstand); }
+.knopf { display: inline-flex; align-items: center; min-height: var(--treffer); padding: 0 var(--abstand-gross);
+         border: 2px solid var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.knopf:hover { box-shadow: 0 0 22px var(--cyan); }
+.fuss { color: var(--text-hinweis); font-size: 13px; margin: var(--abstand-gross) 0; text-align: center; }
+/* Tastaturfokus sichtbar machen */
+a:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
+/* Bewegung reduzieren: kein Blinken, keine Skalierung */
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; }
+  .spiel, .spiel:hover, .spiel:focus { transition: none; transform: none; }
+}
