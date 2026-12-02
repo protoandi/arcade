@@ -9,6 +9,7 @@ Kleine Arcade-Spiele im Browser: Canvas, ES-Module, keine Abhängigkeiten, gemei
 | Blockbrecher | `games/blockbrecher` | ← → oder A/D, Leertaste = Abschuss |
 | Tipp-Maulwurf | `games/tipp-maulwurf` | Wörter tippen; Stufe 1–5 und Modus Arcade/Übung im Menü |
 | Labyrinth-Jagd | `games/labyrinth` | Pfeile oder WASD, Leertaste = neu/weiter |
+| Tropfenfang | `games/tropfenfang` | Eimer mit Pfeilen/A-D oder Finger bewegen; Wasser und Gold fangen, Gift meiden (im Aufbau, Karten Stufe 1–3) |
 
 **Starten:** `python3 -m http.server` im Ordner, dann http://localhost:8000 (ES-Module brauchen einen Server, `file://` geht nicht).
 **Testen:** `npm test` (Node ≥ 20).
