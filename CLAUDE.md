@@ -4,6 +4,7 @@
 Product Goal: Arcade-Sammlung im Browser: Pong, Flatterflug, Blockbrecher, Tipp-Maulwurf (Zehn-Finger-Training) und Labyrinth-Jagd
 
 ## Regeln
+- Mitwirkende ohne Zugriff auf den privaten Vault: [AGENTS.md](AGENTS.md) und `cards/` (veröffentlichter Kartenstand).
 - Platzhalter `<vault>` (Kartenordner) und `<worktrees>`: echte Pfade stehen lokal in `CLAUDE.local.md` (nicht im Repo).
 - Nur im Projektordner arbeiten. Tests: `npm test`.
 - Aufgaben = Obsidian-Karten in `<vault>/arcade/` (eine Notiz pro Karte, `status:` im Kopf). Board: `00-board.md`.

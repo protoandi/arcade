@@ -13,7 +13,7 @@ Kleine Arcade-Spiele im Browser: Canvas, ES-Module, keine Abhängigkeiten, gemei
 **Starten:** `python3 -m http.server` im Ordner, dann http://localhost:8000 (ES-Module brauchen einen Server, `file://` geht nicht).
 **Testen:** `npm test` (Node ≥ 20).
 
-**Mitmachen:** [CONTRIBUTING.md](CONTRIBUTING.md) – Skills, Rollen, Karten und Ablauf mit Frontier- und lokalen Modellen.
+**Mitmachen:** [AGENTS.md](AGENTS.md) (Kurzfassung für Agenten), [CONTRIBUTING.md](CONTRIBUTING.md) – Skills, Rollen, Karten und Ablauf mit Frontier- und lokalen Modellen.
 
 ## Wie es entsteht
 Tagsüber plant Claude Code jedes Spiel als Gerüst: Funktionen als Platzhalter (`throw new Error('TODO kNN')`) und vorgegebene Tests je Funktion.

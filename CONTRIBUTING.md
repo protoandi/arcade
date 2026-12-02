@@ -7,7 +7,7 @@ status: entwurf
 # Mitwirken: Arcade-Games mit Frontier- und lokalen Modellen
 
 > Zweck: Einstieg für Collaborators. Welche Skills helfen, wie Mensch, Frontier-Modell und lokales Modell zusammenarbeiten, wo welche Information liegt.
-> Vertiefung: [Entwicklungsrichtlinien](docs/Entwicklungsrichtlinien.md), [Arbeitsvereinbarungen](docs/Scrum/Arbeitsvereinbarungen.md), [Entscheidungen](docs/Entscheidungen.md), [Online-Architektur](docs/Online-Architektur.md) (Entwurf).
+> Kurzfassung für Agenten: [AGENTS.md](AGENTS.md). Vertiefung: [Entwicklungsrichtlinien](docs/Entwicklungsrichtlinien.md), [Arbeitsvereinbarungen](docs/Scrum/Arbeitsvereinbarungen.md), [Entscheidungen](docs/Entscheidungen.md), [Online-Architektur](docs/Online-Architektur.md) (Entwurf).
 
 ## 1. Die Idee
 Wir bauen kleine Arcade-Games gemeinsam mit zwei Sorten von Modellen:
@@ -65,12 +65,12 @@ Referenz: Mac mit 24 GB RAM, Qwen3.6-35B-A3B (Q3), `llama.cpp`.
 - Ist ein Test mit den Schritten nicht erfüllbar, neigt das Modell zu Sonderfällen für Testwerte. Deshalb prüft die Planung jede Karte vorab mit einer Referenzlösung.
 
 ## 4. Datenhierarchie
-Code, Aufgaben und Werkzeuge liegen getrennt. **Öffentlich ist nur dieses Repository.**
+Code, Aufgaben und Werkzeuge liegen getrennt. **Öffentlich ist nur dieses Repository**, einschließlich einer Momentaufnahme der Karten in `cards/`.
 
 | Ebene | Ort | Inhalt | Sichtbarkeit |
 |---|---|---|---|
 | Code | dieses Repo | Spiele, Tests, Doku, Agentenrollen | öffentlich |
-| Aufgaben | Obsidian-Vault (eigenes Git-Repo) | Karten, Boards, Regeln, Vorlagen | privat |
+| Aufgaben | `cards/` im Repo (Momentaufnahme) und privater Obsidian-Vault der Maintainer | Karten; Boards, Regeln, Vorlagen nur im Vault | Karten öffentlich, Rest privat |
 | Werkzeuge | lokaler Ordner | Nachtlauf-Skripte, Logs, Referenzlösung | nur lokal |
 | Arbeitskopien | Git-Worktrees | ein Branch je schreibendem Agenten | nur lokal |
 
@@ -80,7 +80,9 @@ arcade-games/                      (dieses Repo)
   games/<spiel>/
     index.html, src/               Spiel
     test/kNN-*.test.js             vorgegebener Test zur Karte kNN
-  docs/                            Richtlinien, Entscheidungen, Scrum
+  cards/                           Aufgabenkarten kNN-*.md
+  scripts/                         check.js, next.js
+  docs/                            Richtlinien, Designsystem, Entscheidungen, Scrum
   .claude/agents/                  Rollen des Agenten-Teams
   CLAUDE.md                        Projektregeln für Agenten
 ```
@@ -91,8 +93,8 @@ Die Rangfolge bei Widersprüchen:
 3. Die Karte: Auftrag für genau eine Änderung. Was den Regeln widerspricht, gilt nicht.
 4. Der Test: Maßstab, ob die Karte erfüllt ist. Ein falscher Test wird in der Planung korrigiert, nie vom ausführenden Agenten.
 
-## 5. Projektmanagement mit Obsidian
-Eine Karte ist eine Markdown-Notiz. Der Status steht im Frontmatter, [Obsidian Bases](https://help.obsidian.md/bases) erzeugt daraus die Boards.
+## 5. Projektmanagement mit Karten
+Eine Karte ist eine Markdown-Datei ([Format](cards/README.md)). Die Maintainer pflegen sie in einem privaten Obsidian-Vault und veröffentlichen den Stand in `cards/`. Der Status steht im Frontmatter, [Obsidian Bases](https://help.obsidian.md/bases) erzeugt daraus die Boards.
 
 ### Struktur des Vaults
 ```
@@ -191,10 +193,10 @@ Die **Referenzlösung** gehört nie ins Repo, sonst ist die Aufgabe für das lok
 
 ## 7. So machst du mit
 1. Repo klonen (ohne Schreibrecht: forken). Du brauchst Node 20 oder neuer.
-2. Testen mit `npm test`. Solange Karten offen sind, sind deren Tests rot.
+2. `npm run next` zeigt offene Karten. Testen mit `npm test`; `npm run check` vergleicht je Karte Test und Status (das läuft auch in der CI).
 3. Spielen: `python3 -m http.server`, dann http://localhost:8000.
 4. Eigener Branch, nie direkt auf `main`. Änderungen als Pull Request einreichen; zusammengeführt wird nach Review.
-5. Da der Vault privat ist: Sprich eine Karte vorher ab (Issue), damit niemand doppelt arbeitet. Der zugehörige Test beschreibt die Aufgabe, die Nummer `kNN` steht im Dateinamen. Du kannst auch einen eigenen Vault nach der Struktur oben anlegen.
+5. Sprich eine Karte vorher ab (Issue „Karte übernehmen“), damit niemand doppelt arbeitet. Der Status in `cards/` ist eine Momentaufnahme; maßgeblich ist der Test. Du kannst auch einen eigenen Vault nach der Struktur oben anlegen.
 6. Commit-Nachricht bei Karten: `kNN: <Ziel>`.
 
 **Fertig** heißt: Test der Karte grün, bestehende grüne Tests bleiben grün, Info-Kopf in jeder neuen Datei, keine neue Abhängigkeit ohne Eintrag in `docs/Entscheidungen.md` (Nummer „Nr. ?“), bei Oberflächen eine Sichtprüfung.

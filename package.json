@@ -4,5 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Arcade-Spielesammlung im Browser – gebaut im Nachtlauf von einem lokalen Modell, Karte für Karte",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "next": "node scripts/next.js"
+  }
 }
