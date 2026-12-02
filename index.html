@@ -1,4 +1,4 @@
-<!-- index.html – Startseite der Arcade-Sammlung: Kacheln zu allen Spielen. Stil aus arcade.css, kein Skript. -->
+<!-- index.html – Startseite der Arcade-Sammlung: Kacheln zu allen Spielen. Stil aus arcade.css; ein kleines Skript markiert Spiele ohne index.html als „bald“. -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -18,5 +18,15 @@
     <a class="spiel" style="--c: #ff9f1c" href="games/labyrinth/index.html"><b>LABYRINTH-JAGD</b><span>Punkte fressen, Jägern entkommen · Pfeile</span></a>
   </nav>
   <p class="hilfe">Lokal starten: <code>python3 -m http.server</code> im Ordner, dann http://localhost:8000</p>
+  <script type="module">
+    // Noch nicht gebaute Spiele sperren: fehlt die Spielseite, wird die Kachel zu „BALD“
+    for (const a of document.querySelectorAll('.spiel')) {
+      const antwort = await fetch(a.href, { method: 'HEAD' }).catch(() => null);
+      if (antwort?.status !== 404) continue;
+      a.classList.add('bald');
+      a.removeAttribute('href');
+      a.querySelector('b').insertAdjacentHTML('afterend', '<em>BALD</em>');
+    }
+  </script>
 </body>
 </html>

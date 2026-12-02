@@ -18,3 +18,6 @@ h1 { font-size: 48px; margin: 0 0 8px; color: var(--pink); text-shadow: 0 0 12px
 .spiel span { color: #ccc; font-weight: normal; font-size: 13px; }
 .blink { animation: blink 1.2s steps(2) infinite; color: var(--gelb); }
 @keyframes blink { 50% { opacity: 0; } }
+/* Startseite: gesperrte Kachel für noch nicht gebaute Spiele */
+.spiel.bald { opacity: .45; box-shadow: none; transform: none; cursor: default; }
+.spiel em { display: block; color: var(--gelb); font-style: normal; font-size: 12px; margin-bottom: 4px; }
