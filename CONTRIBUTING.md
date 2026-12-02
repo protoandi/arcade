@@ -145,6 +145,20 @@ Datei: `games/<spiel>/src/<datei>.js` · Funktion: `<name>` · Erwartete Werte s
 -
 ````
 
+### Stufen: wie viel verrät die Karte?
+Ziel ist, dass das lokale Modell **selbst Code schreibt** und nicht nur abtippt. Jede Karte hat deshalb eine Stufe (Feld `stufe` im Kopf):
+
+| Stufe | Die Karte enthält | Das Modell muss |
+|---|---|---|
+| 1 Abschreiben | fertigen Code | übernehmen (nur für Konfiguration, Zeichnen, Verdrahtung) |
+| 2 Umsetzen | Ziel, Signatur und die Regeln in Worten | aus den Regeln den Code schreiben |
+| 3 Entwerfen | Ziel und Signatur, die Regeln stehen nur im Test | den Test lesen und die Regeln selbst ableiten |
+
+- Stufe 3 braucht Tests, die die Regel eindeutig festlegen (mehrere Messpunkte, Randfälle). Nur dann ist die Karte fair.
+- Die Referenzlösung enthält immer den fertigen Code. Sie prüft vorab, dass jede Karte lösbar ist, und bleibt privat.
+- Die Stufe steht auch im Ergebnis des Nachtlaufs. So lässt sich messen, was das Modell auf welcher Stufe schafft (Auswertung: Anteil grüner Karten, Zeit, Abweichung von der Referenz).
+- Stufe 1 darf höchstens ein Drittel der Karten eines Spiels sein.
+
 ### Gute Karten
 - Eine Karte = eine Funktion oder Datei = ein Test = ein Commit.
 - 1 bis 6 nummerierte Schritte, Abhängigkeiten beim Namen nennen („nutze `clamp` aus `physics.js`, nicht neu schreiben“).

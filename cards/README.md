@@ -11,6 +11,7 @@ status: offen
 projekt: arcade
 prio: 2
 sprint: 1
+stufe: 2
 schaetzung: 3
 von: mensch
 erstellt: 2026-12-01
@@ -28,6 +29,9 @@ Datei: `games/<spiel>/src/<datei>.js` · Funktion: `<name>` · Erwartete Werte s
 ## Ergebnis
 -
 ````
+
+## Stufe
+`stufe` sagt, wie viel die Karte vorgibt: **1** fertiger Code, **2** Regeln in Worten, **3** nur Ziel, Signatur und Test. Bei Stufe 3 liest du den Test und leitest die Regel selbst ab. Ältere Karten ohne Feld sind Stufe 1. Ausführlich: [CONTRIBUTING.md](../CONTRIBUTING.md), Abschnitt „Stufen“.
 
 ## Status
 `vorschlag → offen → in-arbeit → erledigt → getestet → abgenommen`

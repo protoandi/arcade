@@ -11,6 +11,9 @@ Arcade-Spiele im Browser: Canvas, ES-Module, keine Laufzeit-Abhängigkeiten, kei
 4. Test der Karte ausführen (Befehl steht in der Karte), danach `npm test` und `npm run check`.
 5. Eigener Branch, Commit-Nachricht `kNN: <Ziel der Karte>`, Pull Request. Der Status der Karte ändert sich erst beim Zusammenführen.
 
+## Stufen der Karten
+Das Feld `stufe` in der Karte sagt, wie viel vorgegeben ist: **1** fertiger Code (abschreiben), **2** Regeln in Worten (umsetzen), **3** nur Ziel, Signatur und Test (selbst ableiten). Bei Stufe 2 und 3 schreibst du den Code selbst: Test lesen, Regel verstehen, minimal umsetzen. Ziel des Projekts ist, dass lokale Modelle das können, nicht nur abtippen.
+
 ## Harte Regeln
 - Nie unter `test/` ändern. Ist ein Test nicht erfüllbar: nicht tricksen (keine Sonderfälle für Testwerte), sondern ein Issue mit Begründung eröffnen.
 - Eine Karte = ein Test = ein Commit. Keine Nebenbei-Umbauten.
