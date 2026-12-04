@@ -3,50 +3,65 @@ import { W, H, BUCKET_W, BUCKET_H, BUCKET_Y, BUCKET_SPEED, DROP_R, FALL_BASE, FA
 
 // Wert v auf den Bereich lo bis hi begrenzen
 export function clamp(v, lo, hi) {
-  throw new Error('TODO k92');
+  return Math.max(lo, Math.min(hi, v));
 }
 
 // Eimer nach links (-1) oder rechts (1) bewegen, im Bild bleiben
 export function moveBucket(bucket, dir, dt) {
-  throw new Error('TODO k93');
+  const dx = dir * BUCKET_SPEED * dt;
+  const minX = 0;
+  const maxX = W - BUCKET_W;
+  return { ...bucket, x: clamp(bucket.x + dx, minX, maxX) };
 }
 
 // Fallgeschwindigkeit der Tropfen in Pixel pro Sekunde
 export function fallSpeed(level) {
-  throw new Error('TODO k94');
+  return FALL_BASE + level * FALL_STEP;
 }
 
 // Stufe aus der Zahl gefangener Tropfen
 export function levelFor(caught) {
-  throw new Error('TODO k95');
+  return Math.floor(caught / PER_LEVEL) + 1;
 }
 
 // Sekunden zwischen zwei neuen Tropfen
 export function spawnInterval(level) {
-  throw new Error('TODO k96');
+  return Math.max(SPAWN_MIN, SPAWN_BASE - level * SPAWN_STEP);
 }
 
 // Tropfenart aus einer Zufallszahl r in [0, 1)
 export function pickKind(r) {
-  throw new Error('TODO k97');
+  if (r < GOLD_CHANCE) return 'gold';
+  if (r < GOLD_CHANCE + POISON_CHANCE) return 'poison';
+  return 'water';
 }
 
 // Neuer Tropfen oben an zufälliger Stelle
 export function spawnDrop(rand) {
-  throw new Error('TODO k98');
+  return {
+    x: DROP_R + rand() * (W - 2 * DROP_R),
+    y: -DROP_R,
+    kind: pickKind(rand()),
+  };
 }
 
 // Alle Tropfen fallen lassen
 export function fallDrops(drops, level, dt) {
-  throw new Error('TODO k99');
+  const speed = fallSpeed(level);
+  return drops.map(d => ({ ...d, y: d.y + speed * dt }));
 }
 
 // true, wenn der Tropfen im Eimer landet
 export function caughtBy(drop, bucket) {
-  throw new Error('TODO k100');
+  return (
+    drop.y + DROP_R >= BUCKET_Y &&
+    drop.y - DROP_R <= BUCKET_Y + BUCKET_H &&
+    drop.x >= bucket.x &&
+    drop.x <= bucket.x + BUCKET_W
+  );
 }
 
 // true, wenn der Tropfen unten aus dem Bild ist
 export function missed(drop) {
-  throw new Error('TODO k101');
+  return drop.y - DROP_R > H;
 }
