@@ -1,5 +1,5 @@
 ---
-status: offen
+status: getestet
 projekt: arcade
 prio: 2
 sprint: 2
@@ -29,4 +29,4 @@ Datei: `games/tropfenfang/src/render.js` · Funktion: `drawScene(ctx, state)` ·
 `node --test games/tropfenfang/test/k106-tf-draw-scene.test.js`
 
 ## Ergebnis
--
+- 2026-12-04: von Hand umgesetzt (Claude), Test grün, Commit 762b298 auf worktree/pi

@@ -1,5 +1,5 @@
 ---
-status: offen
+status: getestet
 projekt: arcade
 prio: 2
 sprint: 2
@@ -20,4 +20,8 @@ Datei: `games/tropfenfang/src/physics.js` · Funktion: `caughtBy(drop, bucket)` 
 `node --test games/tropfenfang/test/k100-tf-caught-by.test.js`
 
 ## Ergebnis
--
+- Nacht 2026-12-03: Stufe 3, Test rot (Exit 1):   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+- Nacht 2026-12-03: Stufe 3, Zeitlimit 900s überschritten
+- Nacht 2026-12-04: Stufe 3, Zeitlimit 900s überschritten
+- Nacht 2026-12-04: Stufe 3, Test rot (Exit 1):   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+- 2026-12-04: von Hand umgesetzt (Claude), Test grün, Commit 762b298 auf worktree/pi

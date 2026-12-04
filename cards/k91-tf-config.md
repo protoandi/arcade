@@ -1,5 +1,5 @@
 ---
-status: offen
+status: getestet
 projekt: arcade
 prio: 2
 sprint: 2
@@ -40,4 +40,4 @@ export const GOLD_POINTS = 5;
 `node --test games/tropfenfang/test/k91-tf-config.test.js`
 
 ## Ergebnis
--
+- 2026-12-04: von Hand umgesetzt (Claude), Test grün, Commit 762b298 auf worktree/pi

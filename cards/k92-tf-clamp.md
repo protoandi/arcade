@@ -1,5 +1,5 @@
 ---
-status: offen
+status: getestet
 projekt: arcade
 prio: 2
 sprint: 2
@@ -22,4 +22,4 @@ Datei: `games/tropfenfang/src/physics.js` · Funktion: `clamp(v, lo, hi)` · Erw
 `node --test games/tropfenfang/test/k92-tf-clamp.test.js`
 
 ## Ergebnis
--
+- 2026-12-04: von Hand umgesetzt (Claude), Test grün, Commit 762b298 auf worktree/pi

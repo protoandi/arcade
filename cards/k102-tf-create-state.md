@@ -1,5 +1,5 @@
 ---
-status: offen
+status: getestet
 projekt: arcade
 prio: 2
 sprint: 2
@@ -22,4 +22,7 @@ Datei: `games/tropfenfang/src/state.js` · Funktion: `createState()` · Erwartet
 `node --test games/tropfenfang/test/k102-tf-create-state.test.js`
 
 ## Ergebnis
--
+- Nacht 2026-12-03: Stufe 1, Test rot (Exit 1): SyntaxError: The requested module './config.js' does not provide an export named 'BUCKET_H'
+- Nacht 2026-12-04: Stufe 1, Test rot (Exit 1): SyntaxError: The requested module './config.js' does not provide an export named 'BUCKET_SPEED'
+- Nacht 2026-12-04: Stufe 1, Test rot (Exit 1): SyntaxError: The requested module './config.js' does not provide an export named 'BUCKET_Y'
+- 2026-12-04: von Hand umgesetzt (Claude), Test grün, Commit 762b298 auf worktree/pi
