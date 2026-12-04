@@ -1,58 +1,29 @@
 // state.js – Spielzustand von Tropfenfang und Auswertung der Tropfen. Einfache JSON-fähige Objekte. Abhängig: config.js, physics.js
-import { W, BUCKET_W, LIVES, GOLD_POINTS, BUCKET_Y, BUCKET_H } from './config.js';
+import { W, BUCKET_W, LIVES, GOLD_POINTS } from './config.js';
 import { caughtBy, missed } from './physics.js';
 
 // Neuer Zustand: Eimer in der Mitte, keine Tropfen, volle Leben
+// @karte 12 2 create-state | Der Startzustand hat Eimer, Punkte, Leben und Zähler.
+// @stufe 1
 export function createState() {
-  return {
-    drops: [],
-    score: 0,
-    caught: 0,
-    lives: LIVES,
-    bucket: { x: W / 2 - BUCKET_W / 2 },
-  };
+  return { bucket: { x: (W - BUCKET_W) / 2 }, drops: [], score: 0, lives: LIVES, caught: 0, timer: 0, over: false };
 }
 
 // Gefangene und verpasste Tropfen auswerten, übrige bleiben
+// @karte 13 6 resolve-drops | Gefangene und verpasste Tropfen werden ausgewertet: gefangenes Wasser gibt 1 Punkt, Gold GOLD_POINTS (beides zählt als gefangen), gefangenes Gift kostet ein Leben; verpasstes Wasser oder Gold kostet ein Leben, verpasstes Gift nichts; gefangene und verpasste Tropfen verschwinden.
+// @stufe 3
 export function resolveDrops(state) {
-  const bucket = state.bucket ?? { x: W / 2 - BUCKET_W / 2 };
-  let scoreDelta = 0;
-  let caughtDelta = 0;
-  let livesDelta = 0;
-  const remaining = [];
-
-  for (const drop of state.drops) {
-    if (caughtBy(drop, bucket)) {
-      // gefangen
-      if (drop.kind === 'water') {
-        scoreDelta += 1;
-        caughtDelta += 1;
-      } else if (drop.kind === 'gold') {
-        scoreDelta += GOLD_POINTS;
-        caughtDelta += 1;
-      } else {
-        // gift: Leben verlieren, zählt nicht als gefangen
-        livesDelta -= 1;
-      }
-    } else if (missed(drop)) {
-      // verpasst
-      if (drop.kind === 'poison') {
-        // nichts
-      } else {
-        livesDelta -= 1;
-      }
+  let { score, lives, caught } = state;
+  const drops = [];
+  for (const d of state.drops) {
+    if (caughtBy(d, state.bucket)) {
+      if (d.kind === 'poison') lives--;
+      else { caught++; score += d.kind === 'gold' ? GOLD_POINTS : 1; }
+    } else if (missed(d)) {
+      if (d.kind !== 'poison') lives--;
     } else {
-      // noch in der Luft, bleibt erhalten
-      remaining.push(drop);
+      drops.push(d);
     }
   }
-
-  return {
-    ...state,
-    score: state.score + scoreDelta,
-    caught: state.caught + caughtDelta,
-    lives: state.lives + livesDelta,
-    bucket,
-    drops: remaining,
-  };
+  return { ...state, drops, score, lives, caught };
 }
